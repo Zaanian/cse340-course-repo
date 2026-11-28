@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+        <p>Users name, email, and role.</p>
+        <ul>
+            <% users.forEach(user=> { %>
+                <li>
+                    <%= user.name %>, <%= user.email %>, <%= user.role_name %>
+
+                </li>
+                <% }); %>
+        </ul>
+    </main>
+    <%- include('partials/footer') %>

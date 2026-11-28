@@ -22,7 +22,7 @@ import {
     showUserRegistrationForm, processUserRegistrationForm,
     showLoginForm, processLoginForm, processLogout,
     requireLogin, showDashboard,
-    requireRole
+    requireRole, showUsersPage
 } from './controller/users.js';
 
 
@@ -79,6 +79,9 @@ router.post('/register', processUserRegistrationForm);
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
+
+//users page
+router.get('/users', requireRole('admin'), showUsersPage)
 
 //dashboard
 router.get('/dashboard', requireLogin, showDashboard)
