@@ -8,7 +8,7 @@ import {
 } from './controller/organizations.js';
 import {
     showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm,
-    projectValidation, showEditProjectForm, processEditProjectForm
+    projectValidation, showEditProjectForm, processEditProjectForm, processAddVolunteer
 } from './controller/projects.js';
 import {
     showCategoriesPage, showCategoryDetailsPage,
@@ -37,6 +37,9 @@ router.get('/categories', showCategoriesPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/category/:id', showCategoryDetailsPage);
+
+//
+router.post('/project/:id/volunteer', requireLogin, processAddVolunteer)
 
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 // Route to handle new organization form submission

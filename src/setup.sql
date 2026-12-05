@@ -126,7 +126,7 @@ UPDATE users SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
 -- Verify the update by listing all users and their roles
 SELECT users.user_id, users.email, roles.role_name FROM users JOIN roles ON users.role_id = roles.role_id;
 
--- create volunteer table
+-- create volunteer_project table
 CREATE TABLE volunteer_project (
 	user_id INT REFERENCES users(user_id) ON DELETE CASCADE,
 	project_id INT REFERENCES service_projects(project_id) ON DELETE CASCADE,

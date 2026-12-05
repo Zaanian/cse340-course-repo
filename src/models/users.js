@@ -76,8 +76,56 @@ const getAllUsers = async () => {
     return result.rows;
 }
 
+//volunteer 
+const addVolunteerToProject = async (userId, projectId) => {
+    const query = `
+        INSERT INTO volunteer_project (user_id, project_id)
+        VALUES ($1, $2)
+    `;
+    const { rowCount } = await db.query(query, [userId, projectId]);
+    return rowCount > 0;
+}
+
+const removeVolunteerFromProject = async (userId, projectId) => {
+    const query = `
+        DELETE FROM volunteer_project
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+    const { rowCount } = await db.query(query, [userId, projectId]);
+    return rowCount > 0;
+}
+
+const isUserVolunteering = async (userId, projectId) => {
+    const query = `
+    SELECT 1
+    FROM volunteer_project
+    WHERE user_id = $1 AND project_id = $2  
+    `;
+    const { rowCount } = await db.query(query, [userId, projectId]);
+    return rowCount > 0;
+}
+
+const getUserProjects = async (userId) => {
+    const query = `
+        SELECT 
+        sp.project_id,
+        sp.title,
+        FROM volunteer_project vp
+        JOIN service_projects sp
+        ON vp.project_id = sp.project_id
+        WHERE vp.user_id = $1
+    `;
+    const { rowCount } = await db.query(query, [userId]);
+    return rowCount > 0;
+}
+
+
+
+
 export {
     createUser, authenticateUser,
-    getAllUsers
+    getAllUsers, addVolunteerToProject,
+    removeVolunteerFromProject, getUserProjects,
+    isUserVolunteering
 };
 

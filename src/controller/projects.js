@@ -2,6 +2,7 @@ import { getUpcomingServiceProjects, getProjectDetails, createProject, updatePro
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js'
 import { body, validationResult } from 'express-validator';
+import { addVolunteerToProject, removeVolunteerFromProject, isUserVolunteering } from '../models/users.js'
 
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
@@ -19,7 +20,12 @@ const showProjectDetailsPage = async (req, res) => {
     const categories = await getCategoriesByProjectId(projectId);
     const title = 'Service Project';
 
-    res.render('project', { title, projectDetails, categories });
+    const currentUser = req.session.user
+
+    const isVolunteered = await isUserVolunteering(currentUser.user_id, projectId)
+    console.log(isVolunteered)
+
+    res.render('project', { title, projectDetails, categories, currentUser, isVolunteered });
 }
 
 const showNewProjectForm = async (req, res) => {
@@ -106,4 +112,24 @@ const processEditProjectForm = async (req, res) => {
     req.flash('success', 'project updated successfully!');
     res.redirect(`/project/${projectId}`);
 }
-export { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, showEditProjectForm, processEditProjectForm }
+
+const processAddVolunteer = async (req, res) => {
+    const user = req.session.user
+    const userId = user.user_id
+    const projectId = req.params.id
+    console.log(userId)
+    console.log(projectId)
+    await addVolunteerToProject(userId, projectId)
+
+    res.redirect(`/project/${projectId}`);
+}
+
+const processRemoveVolunteer = async (req, res) => {
+
+}
+export {
+    showProjectsPage, showProjectDetailsPage,
+    showNewProjectForm, processNewProjectForm,
+    projectValidation, showEditProjectForm,
+    processEditProjectForm, processAddVolunteer
+}
