@@ -38,28 +38,30 @@
         <% if (user) { %>
 
             <% if (isVolunteered) { %>
-                <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST">
+                <form action="/project/<%= projectDetails.project_id %>/unvolunteer" method="POST">
                     <button type="submit">Remove from Project</button>
                 </form>
-            <% } else { %>
-                <form action="/project/<%= project.project_id %>/volunteer" method="POST">
-                    <button type="submit">Volunteer for this project</button>
-                </form>
-                <% } %>
-            <% } %>
-        <div>
-         <% if (user && user.role_name==='admin' ) { %>
-            <a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a>
-        <% } %>
-        </div>
 
-        <div>
-        <% if (user && user.role_name==='admin' ) { %>
-            <a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a>
-        <% } %>
-        </div>
+                <% } else { %>
+                    <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST">
+                        <button type="submit">Volunteer for this project</button>
+                    </form>
 
-        
+                    <% } %>
+                        <% } %>
+                            <div>
+                                <% if (user && user.role_name==='admin' ) { %>
+                                    <a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a>
+                                    <% } %>
+                            </div>
+
+                            <div>
+                                <% if (user && user.role_name==='admin' ) { %>
+                                    <a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a>
+                                    <% } %>
+                            </div>
+
+
 
     </main>
     <%- include('partials/footer') %>

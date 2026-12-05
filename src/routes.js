@@ -8,7 +8,8 @@ import {
 } from './controller/organizations.js';
 import {
     showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm,
-    projectValidation, showEditProjectForm, processEditProjectForm, processAddVolunteer
+    projectValidation, showEditProjectForm, processEditProjectForm, processAddVolunteer,
+    processRemoveVolunteer
 } from './controller/projects.js';
 import {
     showCategoriesPage, showCategoryDetailsPage,
@@ -22,7 +23,8 @@ import {
     showUserRegistrationForm, processUserRegistrationForm,
     showLoginForm, processLoginForm, processLogout,
     requireLogin, showDashboard,
-    requireRole, showUsersPage
+    requireRole, showUsersPage,
+    removeVolunteerFromDashboard
 } from './controller/users.js';
 
 
@@ -38,8 +40,10 @@ router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/category/:id', showCategoryDetailsPage);
 
-//
+//add and remove volunteer
 router.post('/project/:id/volunteer', requireLogin, processAddVolunteer)
+router.post('/project/:id/unvolunteer', requireLogin, processRemoveVolunteer)
+
 
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 // Route to handle new organization form submission
@@ -88,6 +92,7 @@ router.get('/users', requireRole('admin'), showUsersPage)
 
 //dashboard
 router.get('/dashboard', requireLogin, showDashboard)
+router.post('/dashboard/unvolunteer/:projectId', requireLogin, removeVolunteerFromDashboard);
 
 // error-handling routes
 router.get('/test-error', testErrorPage);

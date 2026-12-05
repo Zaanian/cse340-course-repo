@@ -20,10 +20,12 @@ const showProjectDetailsPage = async (req, res) => {
     const categories = await getCategoriesByProjectId(projectId);
     const title = 'Service Project';
 
-    const currentUser = req.session.user
+    const currentUser = req.session?.user || req.user || null;
+    let isVolunteered = false;
 
-    const isVolunteered = await isUserVolunteering(currentUser.user_id, projectId)
-    console.log(isVolunteered)
+    if (currentUser) {
+        isVolunteered = await isUserVolunteering(currentUser.user_id, projectId);
+    }
 
     res.render('project', { title, projectDetails, categories, currentUser, isVolunteered });
 }
@@ -117,19 +119,26 @@ const processAddVolunteer = async (req, res) => {
     const user = req.session.user
     const userId = user.user_id
     const projectId = req.params.id
-    console.log(userId)
     console.log(projectId)
+    console.log(userId)
     await addVolunteerToProject(userId, projectId)
 
     res.redirect(`/project/${projectId}`);
 }
 
 const processRemoveVolunteer = async (req, res) => {
+    const user = req.session.user
+    const userId = user.user_id
+    const projectId = req.params.id
 
+    await removeVolunteerFromProject(userId, projectId)
+
+    res.redirect(`/project/${projectId}`);
 }
 export {
     showProjectsPage, showProjectDetailsPage,
     showNewProjectForm, processNewProjectForm,
     projectValidation, showEditProjectForm,
-    processEditProjectForm, processAddVolunteer
+    processEditProjectForm, processAddVolunteer,
+    processRemoveVolunteer
 }

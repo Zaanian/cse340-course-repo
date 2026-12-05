@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import {
     createUser, authenticateUser, getAllUsers,
+    getUserProjects, removeVolunteerFromProject
 } from '../models/users.js';
 
 const showUserRegistrationForm = (req, res) => {
@@ -75,16 +76,26 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const user = req.session.user;
+    const projectLists = await getUserProjects(user.user_id)
 
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        projectLists
 
     });
 };
+
+const removeVolunteerFromDashboard = async (req, res) => {
+    const user = req.session.user;
+    const projectId = Number(req.params.projectId);
+
+    await removeVolunteerFromProject(user.user_id, projectId)
+    res.redirect(`/dashboard`);
+}
 
 /*
 *Middleware factory to require specific role for route access
@@ -123,5 +134,5 @@ export {
     showLoginForm, processLoginForm,
     processLogout, showDashboard,
     requireLogin, requireRole,
-    showUsersPage
+    showUsersPage, removeVolunteerFromDashboard
 };

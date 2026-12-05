@@ -109,14 +109,14 @@ const getUserProjects = async (userId) => {
     const query = `
         SELECT 
         sp.project_id,
-        sp.title,
+        sp.title
         FROM volunteer_project vp
         JOIN service_projects sp
         ON vp.project_id = sp.project_id
-        WHERE vp.user_id = $1
+        WHERE user_id = $1
     `;
-    const { rowCount } = await db.query(query, [userId]);
-    return rowCount > 0;
+    const result = await db.query(query, [userId]);
+    return result.rows
 }
 
 

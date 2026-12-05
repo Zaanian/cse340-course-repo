@@ -10,7 +10,18 @@
         </p>
         <p>Username: <%= email %>
         </p>
-        
+
+        <ul>
+            <% projectLists.forEach(project=> { %>
+                <li>
+                    <%= project.title %>
+                        <form action="/dashboard/unvolunteer/<%= project.project_id %>" method="POST">
+                            <button type="submit">Remove from this Project</button>
+                        </form>
+                </li>
+                <% }); %>
+        </ul>
+
         <% if (user && user.role_name==='admin' ) { %>
             <p><a href="/users">Users Page</a></p>
             <% } %>
